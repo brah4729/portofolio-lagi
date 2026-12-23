@@ -1,13 +1,11 @@
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Jost } from "next/font/google";
 
-// Headlines + body: Bricolage Grotesque (variable, has an optical-size axis so
-// display sizes get tighter, more characterful shapes). Labels/tags/metadata:
-// JetBrains Mono. Two families, both self-hosted by next/font at build time.
-export const sans = Bricolage_Grotesque({
+// Jost carries the whole site: light at display sizes, regular for text.
+// JetBrains Mono appears only inside the terminal and the MonoOS boot log.
+export const sans = Jost({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
-  axes: ["opsz"],
 });
 
 export const mono = JetBrains_Mono({

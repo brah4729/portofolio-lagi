@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { BOOT, CATEGORY_LABEL, EXPERIENCE, type Project } from "../lib/content";
 import { Spring, project as flick, reduced, rubberband } from "../lib/spring";
-import { Badge } from "./Projects";
+import Icon from "./Icon";
 
 const DEV = process.env.NODE_ENV !== "production";
 const isSide = () => matchMedia("(min-width: 900px)").matches;
@@ -115,24 +115,23 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
 
         <div className="sheet__scroll">
           <div className="sheet__top">
-            <div className="sheet__meta mono">
-              <span>{CATEGORY_LABEL[project.category]}</span>
-              <Badge s={project.status} />
+            <div>
+              <h2 id="sheet-title" className="sheet__title">
+                {project.title}
+              </h2>
+              <p>
+                {CATEGORY_LABEL[project.category]}, {project.status.toLowerCase()}
+              </p>
             </div>
             <button ref={closeBtn} type="button" className="icon-btn" onClick={() => close()} aria-label="Close details">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
+              <Icon name="close" />
             </button>
           </div>
 
-          <h2 id="sheet-title" className="sheet__title">
-            {project.title}
-          </h2>
           <p className="sheet__lead">{project.description}</p>
 
           {project.featured && (
-            <div className="sheet__boot mono" aria-hidden="true">
+            <div className="sheet__boot" aria-hidden="true">
               {BOOT.map((b) => (
                 <span key={b}>
                   <b>[ ok ]</b> {b}
@@ -141,18 +140,18 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
             </div>
           )}
           {project.featured && (
-            <button type="button" className="btn btn--solid sheet__term" data-open-terminal onClick={() => close()}>
-              <span aria-hidden="true">&gt;_</span> Try the terminal
+            <button type="button" className="btn sheet__term" data-open-terminal onClick={() => close()}>
+              Try the terminal
             </button>
           )}
 
           {ctx && (
             <section className="sheet__sec">
-              <h3 className="label mono">Context</h3>
+              <h3 className="sheet__label">Context</h3>
               <p className="sheet__ctx">
                 <strong>{ctx.role}</strong>
-                <span className="mono">
-                  {ctx.org} · {ctx.tag} · {ctx.period}
+                <span>
+                  {ctx.org}. {ctx.tag}. {ctx.period}
                 </span>
               </p>
               <p>{ctx.body}</p>
@@ -160,17 +159,14 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
           )}
 
           <section className="sheet__sec">
-            <h3 className="label mono">Stack</h3>
-            <ul className="chips mono">
-              {project.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+            <h3 className="sheet__label">Stack</h3>
+            <p>{project.stack.join(", ")}</p>
           </section>
 
+          {(DEV || project.repo || project.demo || project.credit) && (
           <section className="sheet__sec">
-            <h3 className="label mono">Links</h3>
-            <ul className="sheet__links mono">
+            <h3 className="sheet__label">Links</h3>
+            <ul className="sheet__links">
               {(
                 [
                   ["Repository", project.repo],
@@ -179,8 +175,8 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
               ).map(([k, href]) =>
                 href ? (
                   <li key={k}>
-                    <a className="ulink" href={href} target="_blank" rel="noreferrer">
-                      {k} ↗
+                    <a href={href} target="_blank" rel="noreferrer">
+                      {k} <Icon name="out" size={18} />
                     </a>
                   </li>
                 ) : DEV ? (
@@ -189,8 +185,16 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
                   </li>
                 ) : null,
               )}
+              {project.credit && (
+                <li>
+                  <a href={project.credit.href} target="_blank" rel="noreferrer">
+                    {project.credit.label} <Icon name="out" size={18} />
+                  </a>
+                </li>
+              )}
             </ul>
           </section>
+          )}
 
           {project.screenshot ? (
             <div className="sheet__shot">

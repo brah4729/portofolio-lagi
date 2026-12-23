@@ -95,12 +95,3 @@ export const project = (v: number, rate = 0.998) => ((v / 1000) * rate) / (1 - r
 /** Progressive resistance past an edge. */
 export const rubberband = (over: number, dim: number, c = 0.55) =>
   (over * dim * c) / (dim + c * Math.abs(over));
-
-/** CSS linear() spring curves for WAAPI (same values as --spring-* in globals.css). */
-export const SPRING = {
-  soft: {
-    duration: 620,
-    easing:
-      "linear(0, 0.0226, 0.0778, 0.1515, 0.2336, 0.3177, 0.3995, 0.4764, 0.547, 0.6106, 0.6672, 0.7169, 0.7602, 0.7977, 0.8299, 0.8573, 0.8807, 0.9005, 0.9171, 0.9312, 0.9429, 0.9527, 0.9609, 0.9678, 0.9734, 0.9781, 0.982, 0.9852, 0.9879, 0.9901, 0.9919, 0.9933, 0.9946, 0.9955, 1)",
-  },
-};

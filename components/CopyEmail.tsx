@@ -25,13 +25,12 @@ export default function CopyEmail() {
 
   return (
     <div className="copy">
-      <button type="button" className="btn btn--solid" onClick={copy} data-magnetic>
+      <button type="button" className="btn btn--line" onClick={copy}>
         <span className="copy__label" data-done={done}>
           <span>Copy email</span>
           <span aria-hidden="true">Copied</span>
         </span>
       </button>
-      <span className="mono copy__addr">{EMAIL}</span>
       <span className="sr-only" role="status">
         {done ? "Email address copied to clipboard" : ""}
       </span>

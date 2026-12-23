@@ -1,81 +1,35 @@
 /* ============================================================
-   TOKENS — everything else reads from these.
-   One accent (ember), one warm-charcoal neutral scale.
+   THE EDGE OF LIGHT
+   Two colours, one typeface, one moving line.
+   .ground is the backdrop: light, with a dark .panel right of the edge.
+   .ink is white text in difference mode, so it reads black on light and
+   white on dark, and flips exactly where the edge crosses a letter.
+   Inside .ink, #fff means "the ink" and #000 means "the ground".
    ============================================================ */
 :root {
-  color-scheme: dark;
-
-  /* neutral scale, warm charcoal */
-  --bg: #0d0c0b;
-  --bg-2: #151412;
-  --bg-3: #1d1b18;
-  --line: #2b2824;
-  --line-2: #3d3933;
-  --fg: #f3efe8;
-  --fg-2: #b9b3a8;
-  --fg-3: #8c867c;
-
-  /* accent: ember */
-  --accent: #ff8a3d;
-  --accent-ink: #160d05;
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-
-  /* spacing scale (rem) */
-  --s-1: 0.25rem;
-  --s-2: 0.5rem;
-  --s-3: 0.75rem;
-  --s-4: 1rem;
-  --s-5: 1.5rem;
-  --s-6: 2rem;
-  --s-7: 3rem;
-  --s-8: 4.5rem;
-  --s-9: 7rem;
-
-  /* type */
-  --font-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-code: var(--font-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --fs-display: clamp(2.4rem, 0.5rem + 10vw, 9rem);
-  --fs-h2: clamp(2.5rem, 1rem + 5.5vw, 5.5rem);
-  --fs-h3: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem);
-  --fs-lead: clamp(1.3rem, 1rem + 1.2vw, 1.9rem);
-
-  /* layout */
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --max: 84rem;
-  --nav-h: 4rem;
-
-  /* motion: springs (response 0.5 / 0.3, damping 1 — no overshoot by default) */
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --spring-soft: var(--ease-out);
-  --spring-snap: var(--ease-out);
-  --dur-soft: 620ms;
-  --dur-snap: 370ms;
-}
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --spring-soft: linear(0, 0.0226, 0.0778, 0.1515, 0.2336, 0.3177, 0.3995, 0.4764, 0.547, 0.6106, 0.6672, 0.7169, 0.7602, 0.7977, 0.8299, 0.8573, 0.8807, 0.9005, 0.9171, 0.9312, 0.9429, 0.9527, 0.9609, 0.9678, 0.9734, 0.9781, 0.982, 0.9852, 0.9879, 0.9901, 0.9919, 0.9933, 0.9946, 0.9955, 1);
-    --spring-snap: linear(0, 0.0223, 0.0771, 0.1502, 0.2318, 0.3154, 0.3969, 0.4736, 0.5441, 0.6077, 0.6643, 0.7142, 0.7576, 0.7952, 0.8276, 0.8553, 0.8788, 0.8988, 0.9157, 0.9298, 0.9418, 0.9517, 0.96, 0.967, 0.9728, 0.9775, 0.9815, 0.9848, 0.9875, 0.9897, 0.9916, 0.9931, 0.9944, 0.9954, 1);
-  }
-}
-
-:root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f2ea;
-  --bg-2: #fffdf9;
-  --bg-3: #efe9dd;
-  --line: #ddd6c9;
-  --line-2: #b9b1a2;
-  --fg: #1a1815;
-  --fg-2: #4a463e;
-  --fg-3: #6a645a;
-  --accent: #a83f06;
-  --accent-ink: #fffaf3;
+  --light: #fff;
+  --dark: #000;
+
+  --font: var(--font-sans), "Century Gothic", sans-serif;
+  --code: var(--font-mono), ui-monospace, Consolas, monospace;
+
+  --gutter: clamp(1.75rem, 4vw, 6rem);
+  --nav-h: 5rem;
+  --fs-name: 14.4vw;
+  --fs-h2: clamp(3rem, 6.6vw, 9rem);
+  --fs-h3: clamp(1.75rem, 2.8vw, 3.5rem);
+  --fs-lead: clamp(1.5rem, 2.1vw, 2.5rem);
+  --fs-text: clamp(1.125rem, 1.3vw, 1.5rem);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --light: #000;
+  --dark: #fff;
 }
 
-/* ============================================================
-   BASE
-   ============================================================ */
 *,
 *::before,
 *::after {
@@ -83,8 +37,12 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
-  scrollbar-gutter: stable;
-  background: var(--bg);
+  /* the line in the navigation bar shows the position instead */
+  scrollbar-width: none;
+  background: var(--light);
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -96,10 +54,8 @@ html:has(dialog[open]) {
 }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 400 1.0625rem/1.6 var(--font-body);
-  font-optical-sizing: auto;
+  color: var(--dark);
+  font: 400 var(--fs-text) / 1.5 var(--font);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -122,9 +78,21 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 300;
   text-wrap: balance;
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+p {
+  text-wrap: pretty;
 }
 a {
   color: inherit;
@@ -132,7 +100,9 @@ a {
 }
 button {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
+  text-align: inherit;
   background: none;
   border: 0;
   padding: 0;
@@ -142,30 +112,99 @@ img {
   display: block;
   max-width: 100%;
 }
+.icon {
+  display: inline-block;
+  vertical-align: -0.12em;
+}
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--dark);
+  color: var(--light);
+}
+.ink ::selection {
+  background: #fff;
+  color: #000;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
 }
 
-.mono {
-  font-family: var(--font-code);
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
+/* ---------- backdrop and ink ---------- */
+.ground {
+  position: fixed;
+  /* 1px past the viewport: its width can be fractional on scaled screens */
+  inset: 0 -1px 0 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--light);
 }
-.label {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.75rem;
-  color: var(--fg-3);
+.panel {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  transform: translate3d(80%, 0, 0);
+  will-change: transform;
 }
-.label__n {
-  color: var(--accent);
+.ink {
+  color: #fff;
+  mix-blend-mode: difference;
 }
+
+/* ---------- layout: two sides that meet at the edge ---------- */
+.section {
+  padding-block: clamp(6rem, 13vw, 14rem);
+}
+.side {
+  display: block;
+  min-width: 0;
+  padding-inline: var(--gutter);
+}
+.lead {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.3;
+}
+@media (min-width: 900px) {
+  .panel {
+    transform: translate3d(55.5%, 0, 0);
+  }
+  .bay {
+    display: grid;
+    grid-template-columns: var(--e) minmax(0, 1fr);
+  }
+}
+
+/* ---------- controls ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.75rem;
+  border: 1px solid #fff;
+  background: #fff;
+  color: #000;
+  transition: background-color 0.25s, color 0.25s;
+}
+.btn--line,
+.btn:hover {
+  background: transparent;
+  color: #fff;
+}
+.btn--line:hover {
+  background: #fff;
+  color: #000;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.icon-btn:hover {
+  outline: 1px solid currentColor;
+  outline-offset: 0;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -180,251 +219,38 @@ img {
   top: 1rem;
   z-index: 200;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-radius: 8px;
+  background: var(--dark);
+  color: var(--light);
   transform: translateY(-200%);
 }
 .skip:focus {
   transform: none;
 }
-.wrap {
-  width: min(100% - 2 * var(--gutter), var(--max));
-  margin-inline: auto;
-}
-.section {
-  padding-block: clamp(4.5rem, 11vw, 9rem);
-  scroll-margin-top: var(--nav-h);
-}
+/* development-only markers for content that is still missing */
 .todo {
-  border: 1px dashed var(--accent);
-  color: var(--accent);
-  border-radius: 8px;
-  padding: 0.4rem 0.7rem;
-  font-family: var(--font-code);
-  font-size: 0.75rem;
+  border: 1px dashed currentColor;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.9rem;
 }
 
-/* ---------- shared controls ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-weight: 500;
-  font-size: 0.95rem;
-  letter-spacing: -0.005em;
-  transition: scale var(--dur-snap) var(--spring-snap), background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-.btn:active {
-  scale: 0.97;
-  transition-duration: 80ms;
-}
-.btn--solid {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-.btn--ghost {
-  border-color: var(--fg-3);
-  color: var(--fg);
-}
-@media (hover: hover) {
-  .btn--ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .btn--solid:hover {
-    background: var(--fg);
-  }
-}
-.icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  color: var(--fg-2);
-  border: 1px solid var(--line-2);
-  transition: scale var(--dur-snap) var(--spring-snap), color 0.2s, border-color 0.2s;
-}
-.icon-btn:active {
-  scale: 0.92;
-}
-@media (hover: hover) {
-  .icon-btn:hover {
-    color: var(--fg);
-    border-color: var(--fg-3);
-  }
-}
-.ulink {
-  position: relative;
-  display: inline-block;
-}
-.ulink::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -2px 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-soft) var(--spring-soft);
-}
-.ulink:hover::after,
-.ulink:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* ---------- badges: distinct by shape as well as tone ---------- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fg-2);
-  white-space: nowrap;
-}
-.badge i {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-.badge[data-s="in-progress"] {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.badge[data-s="in-progress"] i {
-  animation: pulse 1.8s ease-in-out infinite;
-}
-.badge[data-s="competition"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-.badge[data-s="submitted"] {
-  color: var(--fg);
-  border-color: var(--fg-3);
-}
-.badge[data-s="complete"] {
-  color: var(--fg-3);
-  border-style: dashed;
-}
-
-/* ---------- reveal (see components/Reveal.tsx) ---------- */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 1.5rem, 0);
-  transition: opacity 0.6s var(--ease-out), transform var(--dur-soft) var(--spring-soft);
-  transition-delay: calc(var(--i, 0) * 70ms);
-}
-.js [data-reveal][data-in] {
-  opacity: 1;
-  transform: none;
-}
-
-@keyframes line-in {
+/* the light uncovers new text from the left, like the edge does */
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translate3d(0, 0.6rem, 0);
+    clip-path: inset(-10% 100% -20% 0);
   }
   to {
     opacity: 1;
-    transform: none;
-  }
-}
-@keyframes blink {
-  0%,
-  49.9% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.25;
-  }
-}
-@keyframes show {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes caret {
-  from,
-  to {
-    opacity: 1;
+    clip-path: inset(-10% -5% -20% 0);
   }
 }
 
-/* ---------- pointer ring (desktop only) ---------- */
-.ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 300;
-  opacity: 0;
-  transition: opacity 0.2s, scale var(--dur-snap) var(--spring-snap), background-color 0.2s;
-}
-.ring[data-on] {
-  opacity: 0.75;
-}
-.ring[data-hot] {
-  scale: 1.7;
-  background: var(--accent-soft);
-}
-@media (hover: none), (pointer: coarse) {
-  .ring {
-    display: none;
-  }
-}
-
-/* ============================================================
-   REDUCED MOTION — same content, simple fades, nothing travels
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js [data-reveal] {
-    transform: none;
-    transition: opacity 0.25s linear;
-    transition-delay: 0s;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
-    scroll-behavior: auto !important;
-  }
-  .ring {
-    display: none;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .nav {
-    background: var(--bg) !important;
-    backdrop-filter: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

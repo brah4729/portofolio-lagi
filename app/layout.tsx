@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import InlineScript from "../components/InlineScript";
 import { mono, sans } from "./fonts";
 import "./globals.css";
 import "./sections.css";
@@ -7,7 +7,7 @@ import "./sections.css";
 /**
  * SEO metadata below is reconstructed from the live <head>. If your current
  * layout.tsx has extra fields (icons, verification, etc.) keep yours and only
- * apply the font classes, the <Script>, and suppressHydrationWarning.
+ * apply the font classes, the <InlineScript>, and suppressHydrationWarning.
  */
 export const metadata: Metadata = {
   metadataBase: new URL("https://dhiren.my.id"),
@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dhiren — Software Engineer",
     description: "Software engineering student. ML Engineer, fullstack developer, and OS builder.",
-    images: ["/og-image.png"],
   },
 };
 
@@ -48,10 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        {/* runs before paint: enables reveal styles + applies the saved theme (dark by default) */}
-        <Script id="boot" strategy="beforeInteractive">
-          {`document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`}
-        </Script>
+        {/* runs before paint: applies a saved light/dark swap */}
+        <InlineScript html="try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}" />
         {children}
       </body>
     </html>

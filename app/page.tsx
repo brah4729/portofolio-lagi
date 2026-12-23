@@ -1,13 +1,13 @@
 import About from "../components/About";
 import Certificates from "../components/Certificates";
 import Contact from "../components/Contact";
+import Edge from "../components/Edge";
 import Experience from "../components/Experience";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
+import Loader from "../components/Loader";
 import Nav from "../components/Nav";
-import Pointer from "../components/Pointer";
 import Projects from "../components/Projects";
-import Reveal from "../components/Reveal";
 import Skills from "../components/Skills";
 import Terminal from "../components/Terminal";
 
@@ -17,9 +17,11 @@ export default function Home() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <Edge />
       <Nav />
       <main id="main">
         <Hero />
+        <Loader />
         <About />
         <Skills />
         <Projects />
@@ -29,8 +31,6 @@ export default function Home() {
       </main>
       <Footer />
       <Terminal />
-      <Pointer />
-      <Reveal />
     </>
   );
 }

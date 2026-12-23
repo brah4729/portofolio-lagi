@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CERTIFICATES } from "../lib/content";
+import { edgeAt } from "../lib/edge-at";
 import { reduced } from "../lib/spring";
-import SectionHead from "./SectionHead";
+import Icon from "./Icon";
 
 const DEV = process.env.NODE_ENV !== "production";
 const N = CERTIFICATES.length;
@@ -65,7 +66,10 @@ export default function Certificates() {
 
   useEffect(() => {
     const el = rail.current!;
-    const on = () => setPos(Math.round(el.scrollLeft / (el.scrollWidth / N)));
+    const on = () => {
+      const atEnd = el.scrollLeft > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      setPos(atEnd ? N - 1 : Math.round(el.scrollLeft / (el.scrollWidth / N)));
+    };
     el.addEventListener("scroll", on, { passive: true });
     return () => el.removeEventListener("scroll", on);
   }, []);
@@ -100,22 +104,18 @@ export default function Certificates() {
   };
 
   return (
-    <section id="certificates" className="section" aria-labelledby="certificates-title">
-      <div className="wrap certs__head">
-        <SectionHead n="05" id="certificates" label="certificates" title="Certificates" />
-        <div className="certs__ctl mono" data-reveal>
+    <section id="certificates" className="section certs" aria-labelledby="certificates-title" {...edgeAt(100, 96)}>
+      <div className="certs__head ink">
+        <h2 id="certificates-title">Certificates</h2>
+        <div className="certs__ctl">
           <span aria-hidden="true">
-            {String(Math.min(pos + 1, N)).padStart(2, "0")} / {String(N).padStart(2, "0")}
+            {Math.min(pos + 1, N)} of {N}
           </span>
           <button type="button" className="icon-btn" onClick={() => by(-1)} aria-label="Scroll certificates left">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m15 6-6 6 6 6" />
-            </svg>
+            <Icon name="left" />
           </button>
           <button type="button" className="icon-btn" onClick={() => by(1)} aria-label="Scroll certificates right">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m9 6 6 6-6 6" />
-            </svg>
+            <Icon name="right" />
           </button>
         </div>
       </div>
@@ -124,15 +124,14 @@ export default function Certificates() {
         {CERTIFICATES.map((c, i) => (
           <figure className="cert" key={c.src} role="listitem">
             <button type="button" className="cert__img" onClick={(e) => openAt(i, e.currentTarget)} aria-haspopup="dialog" aria-label={`Open ${label(i)}`}>
-              <Image src={c.src} alt={`${label(i)}${c.issuer ? `, ${c.issuer}` : ""}`} fill sizes="(max-width: 640px) 80vw, 420px" draggable={false} />
+              <Image src={c.src} alt={`${label(i)}${c.issuer ? `, ${c.issuer}` : ""}`} fill sizes="(max-width: 640px) 80vw, 420px" draggable={false} {...(i < 3 && { loading: "eager", "data-preload": "" })} />
             </button>
-            <figcaption>
-              <span className="mono cert__n">{String(i + 1).padStart(2, "0")}</span>
-              <span className="cert__t">{label(i)}</span>
+            <figcaption className="ink">
+              <span>{label(i)}</span>
               {c.issuer || c.year ? (
-                <span className="mono cert__i">{[c.issuer, c.year].filter(Boolean).join(" · ")}</span>
+                <span className="cert__i">{[c.issuer, c.year].filter(Boolean).join(", ")}</span>
               ) : (
-                DEV && <span className="mono cert__i todo">TODO title, issuer, year in lib/content.ts</span>
+                DEV && <span className="cert__i todo">TODO title, issuer, year in lib/content.ts</span>
               )}
             </figcaption>
           </figure>
@@ -148,20 +147,20 @@ export default function Certificates() {
             <div className="lb__img" key={cur}>
               <Image src={CERTIFICATES[cur].src} alt={label(cur)} fill sizes="(max-width: 1280px) 92vw, 1280px" priority />
             </div>
-            <div className="lb__bar mono">
+            <div className="lb__bar">
               <span aria-live="polite">
-                {String(cur + 1).padStart(2, "0")} / {String(N).padStart(2, "0")} · {label(cur)}
-                {CERTIFICATES[cur].issuer ? ` · ${CERTIFICATES[cur].issuer}` : ""}
+                {cur + 1} of {N}, {label(cur)}
+                {CERTIFICATES[cur].issuer ? `, ${CERTIFICATES[cur].issuer}` : ""}
               </span>
               <span className="lb__btns">
                 <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous certificate">
-                  ←
+                  <Icon name="left" />
                 </button>
                 <button type="button" className="icon-btn" onClick={() => step(1)} aria-label="Next certificate">
-                  →
+                  <Icon name="right" />
                 </button>
                 <button type="button" className="icon-btn" onClick={shut} aria-label="Close viewer" data-af>
-                  ✕
+                  <Icon name="close" />
                 </button>
               </span>
             </div>

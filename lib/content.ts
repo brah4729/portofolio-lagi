@@ -5,13 +5,10 @@
  * Anything marked TODO is a placeholder for Dhiren to fill in.
  */
 
-// TODO: put your real address here. (The live page hides it behind Cloudflare
-// email obfuscation, so it can't be read from the rendered HTML.)
-export const EMAIL = "REPLACE-ME@example.com";
+export const EMAIL = "contact@dhiren.my.id";
 
 export const LINKS = {
   github: "https://github.com/brah4729",
-  codeforces: "https://codeforces.com/profile/helloxdlolidc",
   linkedin: "https://www.linkedin.com/in/dhiren-gilson-7aa644412/",
 } as const;
 
@@ -25,16 +22,14 @@ export const NAV = [
 ] as const;
 
 export const HERO = {
-  prompt: ">_ hello, world",
-  title: "I'm DhirenGilson",
   // edit: original was "...Currently still learning and want to explore more"
-  lead: "Building things, focused on performance — kernels, models, and web apps. Still learning, and keen to explore more.",
+  lead: "Building things, focused on performance: kernels, models, and web apps. Still learning, and keen to explore more.",
 };
 
 export const ABOUT = [
   "I'm a Software Engineering student (RPL) at SMK Plus Pelita Nusantara, currently doing freelancing. I build across the full spectrum — from web apps to machine learning pipelines to bare-metal kernels.",
   "I'm the ML Engineer and Project Manager on a team competing in the AI Open Innovation Challenge 2026, building a PPE compliance monitoring system using computer vision.",
-  "When I'm not writing Python or Go, I'm probably hacking on MonoOS (Dori) — a 32-bit i686 monolithic kernel I build from scratch in C and NASM. Yes, it has a desktop environment.",
+  "When I'm not writing Python, I'm probably hacking on MonoOS (Dori) — a 32-bit i686 monolithic kernel I build from scratch in C and NASM. Yes, it has a desktop environment.",
 ];
 
 export const STATUS = [
@@ -68,7 +63,10 @@ export const SKILLS: SkillGroup[] = [
       { name: "React" },
       { name: "TypeScript", tags: ["TypeScript"] },
       { name: "Express.js", tags: ["Express"] },
+      { name: "PHP", tags: ["PHP"] },
       { name: "Laravel", tags: ["Laravel"] },
+      { name: "FastAPI", tags: ["FastAPI"] },
+      { name: "Flask", tags: ["Flask"] },
       { name: "Prisma", tags: ["Prisma"] },
       { name: "PostgreSQL", tags: ["PostgreSQL"] },
       { name: "SQLite", tags: ["SQLite"] },
@@ -80,6 +78,7 @@ export const SKILLS: SkillGroup[] = [
     title: "Systems / Low Level",
     skills: [
       { name: "C", tags: ["C"] },
+      { name: "Rust", tags: ["Rust"] },
       { name: "NASM", tags: ["NASM"] },
       { name: "x86 Assembly", tags: ["x86"] },
       { name: "Kernel" },
@@ -93,6 +92,8 @@ export const SKILLS: SkillGroup[] = [
       { name: "Git" },
       { name: "GitHub" },
       { name: "Docker" },
+      { name: "Bash" },
+      { name: "PowerShell" },
       { name: "QEMU" },
       { name: "VirtualBox", tags: ["VirtualBox"] },
       { name: "Nix" },
@@ -128,6 +129,8 @@ export type Project = {
   demo?: string;
   /** path under /public, e.g. "/projects/monoos.png" */
   screenshot?: string;
+  /** whose work this builds on, linked from the details sheet */
+  credit?: { label: string; href: string };
 };
 
 export const PROJECTS: Project[] = [
@@ -141,6 +144,7 @@ export const PROJECTS: Project[] = [
     description:
       "A 32-bit i686 monolithic kernel built from scratch in C and NASM, with a custom desktop environment (Oki DE), interactive terminal, PS/2 mouse & keyboard, and a waybar-style taskbar.",
     stack: ["C", "NASM", "x86", "VirtualBox"],
+    repo: "https://github.com/brah4729/mono-OS",
   },
   {
     id: "ppe",
@@ -149,8 +153,8 @@ export const PROJECTS: Project[] = [
     status: "Competition",
     span: 7,
     description:
-      "AI-powered PPE detection system for AI Open Innovation Challenge 2026. YOLOv8 for real-time detection, Go/Fiber backend, FastAPI ML microservice, SQLite + JWT auth.",
-    stack: ["YOLOv8", "Python", "Go", "Fiber", "FastAPI", "SQLite"],
+      "AI-powered PPE detection system for AI Open Innovation Challenge 2026. YOLOv8 for real-time detection, FastAPI and Flask backend, SQLite + JWT auth.",
+    stack: ["YOLOv8", "Python", "FastAPI", "Flask", "SQLite"],
   },
   {
     id: "dapur",
@@ -161,6 +165,9 @@ export const PROJECTS: Project[] = [
     description:
       "Smart kitchen assistant using Gemini Vision + Next.js. Identifies ingredients from photos and suggests recipes. Built for the #JuaraVibeCoding Google competition.",
     stack: ["Next.js", "Gemini Vision", "TypeScript"],
+    repo: "https://github.com/brah4729/dapur-pintar",
+    demo: "https://dapur-pintar-eight.vercel.app",
+    screenshot: "/projects/dapur.png",
   },
   {
     id: "biscuit",
@@ -169,8 +176,9 @@ export const PROJECTS: Project[] = [
     status: "Complete",
     span: 5,
     description:
-      "MobileNetV2 transfer learning model achieving 88% validation accuracy. Extended with NLP component (DistilBERT + FLAN-T5) for lab parameter analysis. Flask + frontend.",
-    stack: ["MobileNetV2", "DistilBERT", "FLAN-T5", "Flask", "Python"],
+      "MobileNetV2 transfer learning model achieving 88% validation accuracy. Flask + frontend.",
+    stack: ["MobileNetV2", "Flask", "Python"],
+    repo: "https://github.com/brah4729/biscuit-classification-web",
   },
   {
     id: "toko",
@@ -181,6 +189,7 @@ export const PROJECTS: Project[] = [
     description:
       "Full e-commerce platform in Laravel with RBAC, admin routes, Eloquent relationships, Blade layouts, and authentication. Includes security audit findings.",
     stack: ["Laravel", "PHP", "MySQL", "Blade"],
+    repo: "https://github.com/brah4729/tokokeren",
   },
   {
     id: "monorepo",
@@ -191,6 +200,30 @@ export const PROJECTS: Project[] = [
     description:
       "Next.js + Express + Prisma 7 + Neon PostgreSQL monorepo with REST APIs, JWT auth via httpOnly cookies, and full CRUD with type safety end-to-end.",
     stack: ["Next.js", "Express", "Prisma", "PostgreSQL", "TypeScript"],
+    repo: "https://github.com/brah4729/fullstack-app",
+  },
+  {
+    id: "engine",
+    title: "VTuber Engine",
+    category: "systems",
+    status: "In Progress",
+    span: 7,
+    description:
+      "Desktop motion capture for 3D avatars. A C++ tracker reads the body, hands and face, a Rust solver turns that into bone movement, and a Vue and three.js viewer shows the avatar.",
+    stack: ["Rust", "C++", "Tauri", "Vue", "three.js", "MediaPipe"],
+    repo: "https://github.com/brah4729/Engine",
+  },
+  {
+    id: "kaboo",
+    title: "Kaboo",
+    category: "fullstack",
+    status: "Complete",
+    span: 5,
+    description:
+      "Online multiplayer card game for 2 to 8 players. I rewrote Evan52436's original with a Rust game engine on Cloudflare Workers and a Vue front end.",
+    stack: ["Rust", "Vue", "TypeScript", "Cloudflare Workers"],
+    repo: "https://github.com/brah4729/card-kaboo-kobul-rust-vue-rewrite",
+    credit: { label: "Original game by Evan52436", href: "https://github.com/Evan52436/card-kaboo-kobul" },
   },
 ];
 
@@ -219,7 +252,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     role: "Fullstack Developer",
-    period: "2025",
+    period: "2026",
     org: "#JuaraVibeCoding",
     tag: "Competition — Google",
     body: "Built and submitted Dapur Pintar (Smart Kitchen), an AI-powered cooking assistant using Gemini Vision and Next.js that identifies ingredients from photos and suggests recipes.",
@@ -227,7 +260,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     role: "Kernel Developer",
-    period: "2024 – Present",
+    period: "Feb 2026 – Present",
     org: "MonoOS (Dori) — Personal Project",
     tag: "Open Source",
     body: "Designing and implementing a 32-bit i686 monolithic kernel from scratch in C and NASM. Implemented memory management (heap/VMM), PS/2 drivers, custom desktop environment (Oki DE), and interactive terminal.",
@@ -247,12 +280,24 @@ export const EXPERIENCE: Experience[] = [
 
 export type Certificate = {
   src: string;
-  // TODO: fill these in, one per certificate.
   title?: string;
   issuer?: string;
   year?: string;
 };
 
-export const CERTIFICATES: Certificate[] = Array.from({ length: 11 }, (_, i) => ({
-  src: `/certificates/cert${i + 1}.png`,
-}));
+/** Titles, issuers and years are transcribed from the certificate images. */
+export const CERTIFICATES: Certificate[] = [
+  { src: "/certificates/cert1.png", title: "Data to Decisions: Navigating and Thriving in the Massive AI Shift", issuer: "GDGoC Binus University Online", year: "2026" },
+  { src: "/certificates/cert2.png", title: "Micro-Frontend 101: Build, Deploy, and Communicate Between Apps", issuer: "GDGoC Binus University Online", year: "2026" },
+  { src: "/certificates/cert3.png", title: "AI Skill Fest: Bangun Chatbot Buatanmu Sendiri dengan Microsoft Azure!", issuer: "Trainocate", year: "2025" },
+  { src: "/certificates/cert4.png", title: "Coding AI untuk Masa Depan Edukasi Digital", issuer: "PT Talenta Prestasi Indonesia", year: "2026" },
+  { src: "/certificates/cert5.png", title: "#JuaraVibeCoding Participant", issuer: "Google Developer Groups", year: "2026" },
+  { src: "/certificates/cert6.png", title: "Flutter in the Age of AI: From Developer to Product Thinker", issuer: "GDGoC Binus University Online", year: "2026" },
+  { src: "/certificates/cert7.png", title: "AI & Ethics in Game Development", issuer: "CodeLamp Indonesia", year: "2025" },
+  { src: "/certificates/cert8.png", title: "From Vision to Version 1.0: Roadmapping Your Game Effectively", issuer: "CodeLamp Indonesia", year: "2025" },
+  { src: "/certificates/cert9.png", title: "Game Design: From Hobby to Hook - Hooked in Minutes, Engaged for Days", issuer: "CodeLamp Indonesia", year: "2025" },
+  { src: "/certificates/cert10.png", title: "Pemanfaatan Cloud Computing di Sektor Pendidikan", issuer: "LPPM STT Terpadu Nurul Fikri", year: "2025" },
+  { src: "/certificates/cert11.png", title: "Belajar Dasar AI", issuer: "Dicoding Indonesia", year: "2026" },
+  { src: "/certificates/cert12.png", title: "Tech Talk #1: Build Daily Solutions with Gemini Canvas", issuer: "GDGoC Binus University Online", year: "2026" },
+  { src: "/certificates/cert13.png", title: "Hackathon Berantas Web Ilegal di Indonesia", issuer: "IMPHNEN and Netra Runtime", year: "2026" },
+];

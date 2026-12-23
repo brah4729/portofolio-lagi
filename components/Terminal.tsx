@@ -27,9 +27,9 @@ const run = (raw: string): string[] | "clear" | "exit" => {
     case "projects":
       return PROJECTS.map((p) => `${p.title.padEnd(28)}${p.status}`);
     case "experience":
-      return EXPERIENCE.map((e) => `${e.period.padEnd(16)}${e.role}, ${e.org}`);
+      return EXPERIENCE.map((e) => `${e.period.padEnd(20)}${e.role}, ${e.org}`);
     case "contact":
-      return [`email     ${EMAIL}`, `github    ${LINKS.github}`, `codeforces ${LINKS.codeforces}`, `linkedin  ${LINKS.linkedin}`];
+      return [`email     ${EMAIL}`, `github    ${LINKS.github}`, `linkedin  ${LINKS.linkedin}`];
     case "clear":
       return "clear";
     case "exit":
@@ -82,7 +82,10 @@ export default function Terminal() {
     input.current?.focus();
     setLines([]);
     let i = 0;
-    const push = () => setLines((l) => [...l, { t: BOOT_LINES[i++] }]);
+    const push = () => {
+      const t = BOOT_LINES[i++]; // read once: state updaters may run twice
+      setLines((l) => [...l, { t }]);
+    };
     if (reduced()) {
       setLines(BOOT_LINES.map((t) => ({ t })));
       return;
@@ -135,7 +138,7 @@ export default function Terminal() {
       onClick={(e) => e.target === dlg.current && close()}
     >
       {open && (
-        <div className="twin mono" onClick={() => input.current?.focus()}>
+        <div className="twin" onClick={() => input.current?.focus()}>
           <div className="twin__bar">
             <span>guest@dori:~</span>
             <button type="button" className="tw-x" onClick={close} aria-label="Close terminal">
