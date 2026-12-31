@@ -129,6 +129,10 @@ export type Project = {
   demo?: string;
   /** path under /public, e.g. "/projects/monoos.png" */
   screenshot?: string;
+  /** 16:9 video under /public, shown in the details sheet with its still image */
+  video?: { src: string; poster: string };
+  /** lets visitors run `demo` inside the details sheet; the text sits above the button */
+  play?: string;
   /** whose work this builds on, linked from the details sheet */
   credit?: { label: string; href: string };
 };
@@ -223,6 +227,9 @@ export const PROJECTS: Project[] = [
       "Online multiplayer card game for 2 to 8 players. I rewrote Evan52436's original with a Rust game engine on Cloudflare Workers and a Vue front end.",
     stack: ["Rust", "Vue", "TypeScript", "Cloudflare Workers"],
     repo: "https://github.com/brah4729/card-kaboo-kobul-rust-vue-rewrite",
+    demo: "https://kaboo.acknowledgeteams.workers.dev/",
+    play: "Needs 2 to 8 players. Create a room, then share the code so friends can join from their own phone or computer.",
+    video: { src: "/brag.mp4", poster: "/projects/kaboo-poster.jpg" },
     credit: { label: "Original game by Evan52436", href: "https://github.com/Evan52436/card-kaboo-kobul" },
   },
 ];
