@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import { BOOT, CATEGORY_LABEL, EXPERIENCE, type Project } from "../lib/content";
 import { Spring, project as flick, reduced, rubberband } from "../lib/spring";
 import Icon from "./Icon";
+import PlayFrame from "./PlayFrame";
 
 const DEV = process.env.NODE_ENV !== "production";
 const isSide = () => matchMedia("(min-width: 900px)").matches;
@@ -130,6 +131,22 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
 
           <p className="sheet__lead">{project.description}</p>
 
+          {project.video && (
+            <video
+              className="sheet__video"
+              src={project.video.src}
+              poster={project.video.poster}
+              width={1920}
+              height={1080}
+              controls
+              playsInline
+              preload="none"
+              aria-label={`${project.title} video`}
+            />
+          )}
+
+          {project.play && project.demo && <PlayFrame title={project.title} src={project.demo} note={project.play} />}
+
           {project.featured && (
             <div className="sheet__boot" aria-hidden="true">
               {BOOT.map((b) => (
@@ -201,7 +218,7 @@ export default function ProjectSheet({ project, onClose }: { project: Project; o
               <Image src={project.screenshot} alt={`${project.title} screenshot`} fill sizes="(max-width: 900px) 100vw, 704px" />
             </div>
           ) : (
-            DEV && <div className="sheet__shot todo">TODO screenshot, set `screenshot` (e.g. /projects/{project.id}.png) in lib/content.ts</div>
+            DEV && !project.video && <div className="sheet__shot todo">TODO screenshot, set `screenshot` (e.g. /projects/{project.id}.png) in lib/content.ts</div>
           )}
         </div>
       </div>
