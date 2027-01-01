@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, PROJECTS, type Category, type Project } from "../lib/content";
 import { edgeAt } from "../lib/edge-at";
 import type { OpenProject } from "../lib/open-project";
+import Hold from "./Hold";
 import ProjectSheet from "./ProjectSheet";
 
 type Filter = "all" | Category;
@@ -53,32 +54,34 @@ export default function Projects() {
       </div>
 
       {shown.map((p, i) => (
-        <article key={p.id} className={`project bay ink${i % 2 ? " project--flip" : ""}`} {...edgeAt(i % 2 ? 40 : 60, i % 2 ? 96 : 4)}>
-          <div className="side project__name">
-            <h3>
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                onClick={(e) => {
-                  trigger.current = e.currentTarget;
-                  setSel(p);
-                }}
-              >
-                {p.title}
-              </button>
-            </h3>
-            <p>
-              {CATEGORY_LABEL[p.category]}, {p.status.toLowerCase()}
-            </p>
-          </div>
-          <div className="side project__info">
-            <p>{p.description}</p>
-            <p className="project__stack">{p.stack.join(", ")}</p>
-            <span className="project__more" aria-hidden="true">
-              View details
-            </span>
-          </div>
-        </article>
+        <Hold key={p.id}>
+          <article className={`project bay ink${i % 2 ? " project--flip" : ""}`} {...edgeAt(i % 2 ? 40 : 60, i % 2 ? 96 : 4)}>
+            <div className="side project__name">
+              <h3>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    trigger.current = e.currentTarget;
+                    setSel(p);
+                  }}
+                >
+                  {p.title}
+                </button>
+              </h3>
+              <p>
+                {CATEGORY_LABEL[p.category]}, {p.status.toLowerCase()}
+              </p>
+            </div>
+            <div className="side project__info">
+              <p>{p.description}</p>
+              <p className="project__stack">{p.stack.join(", ")}</p>
+              <span className="project__more" aria-hidden="true">
+                View details
+              </span>
+            </div>
+          </article>
+        </Hold>
       ))}
 
       {sel && (
