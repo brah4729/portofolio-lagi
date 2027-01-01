@@ -191,6 +191,8 @@ A position of 100 is a fully light section. Projects alternate sides and the tit
 
 The edge holds still while a section is being read. It makes one move when the next section's top rises past the middle of the screen, and moves back only when that top sinks below 68%, so small scrolls never disturb it. A section must stay current for 120ms first, so a jump through several sections causes one move. The move is a critically damped spring (response 0.7s). With reduced motion it jumps straight between resting positions.
 
+**Hold.** At 900px and wider, the hero, About, Skills, every project and Experience stay still for 40% of a screen once their end is in view (`components/Hold.tsx`). The edge moves to the next section's position halfway through that pause, and then the next section scrolls in. The held element must carry `.ink` itself, because it is sticky and a sticky ancestor would stop the blend. Certificates contains unblended images, so it is not held. Phones and reduced motion scroll without holds.
+
 Side padding is one fluid gutter everywhere, and sections have generous fluid block padding. Project bands are at least one full screen tall on wide screens. The navigation switches to a full-screen menu below 1100px.
 
 ### Named Rules

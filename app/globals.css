@@ -174,6 +174,22 @@ img {
   }
 }
 
+/* ---------- hold: a section rests on screen before the next one ----------
+   Wide screens only: on phones the sections are shorter than the screen. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hold::after {
+    content: "";
+    display: block;
+    height: 40svh;
+  }
+  /* --h is the section's height, so tall ones stop when their end is in view */
+  .hold > .ink {
+    position: sticky;
+    top: calc(100svh - var(--h, 100svh));
+    min-height: 100svh;
+  }
+}
+
 /* ---------- controls ---------- */
 .btn {
   display: inline-flex;

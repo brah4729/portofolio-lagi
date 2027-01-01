@@ -20,6 +20,10 @@ export function holdEdge(at: number | null) {
 // keeps small scrolls back and forth from moving the line.
 const TAKE = 0.5;
 const GIVE = 0.68;
+// After a held section (components/Hold.tsx) the next top starts 40% of a
+// screen below the fold. The line moves halfway through that pause.
+const HOLD_TAKE = 1.2;
+const HOLD_GIVE = 1.32;
 const DWELL = 120; // ms a section must stay current, so jumps skip those between
 const GLIDE = 0.7; // spring response in seconds; higher = calmer
 
@@ -32,10 +36,12 @@ export function runEdge() {
   const find = () => {
     const all = [...document.querySelectorAll<HTMLElement>("[data-edge]")];
     const was = current ? all.indexOf(current as HTMLElement) : -1;
+    const holds = matchMedia("(min-width: 900px)").matches && !reduced();
     let now = 0;
     all.forEach((el, i) => {
       const top = el.getBoundingClientRect().top / innerHeight;
-      if (top < (i <= was ? GIVE : TAKE)) now = i;
+      const held = holds && i > 0 && all[i - 1].parentElement!.classList.contains("hold");
+      if (top < (i <= was ? (held ? HOLD_GIVE : GIVE) : held ? HOLD_TAKE : TAKE)) now = i;
     });
     return all[now];
   };
